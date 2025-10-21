@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Ticket {{ ticket.id }} {% endblock %}
+
+{% block main %}
+
+{% if ticket.sold %}
+    <h1>ဝႂ်သုၼ်ႇလီ</h1>
+
+    <p>ID: {{ ticket.id }}</p>
+    <p>Name: {{ ticket.name }}</p>
+    <p>Phone Number: {{ ticket.phone_number }}</p>
+    <p>Address: {{ ticket.address }}</p>
+
+{% else %}
+    <h1>ဝႂ်သုၼ်ႇလီ</h1>
+
+    <p>ID: {{ ticket.id }}</p>
+    <p>Name: ___________</p>
+    <p>Phone Number: ___________</p>
+    <p>Address: ___________</p>
+{% endif %}
+
+<img src="data:image/png;base64,{{ qr_data }}" alt="If you see this message, please contact us.">
+
+{% endblock %}

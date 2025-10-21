@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}List{% endblock %}
+
+{% block main %}
+
+{% if logged_in %}
+<label for="filter">Filter:</label>
+<select name="filter" id="filter">
+    <option>All</option>
+    <option>Sold</option>
+    <option>Not Sold</option>
+</select>
+
+<h1>All</h1>
+<table>
+    <thead>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone Number</th>
+        <th>Address</th>
+        <th>Sold</th>
+    </thead>
+    <tbody id="tabledata">
+        {% for row in list %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.phone_number }}</td>
+            <td>{{ row.address }}</td>
+            <td>{{ row.sold }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You are not allowed here!</p>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filter_dom = document.querySelector('#filter');
+        const table_header = document.querySelector('h1');
+        const table_data = document.querySelector('#tabledata');
+        
+        filter_dom.addEventListener('change', async (event) => {
+            const currentSelected = event.target.value;
+            // const currentText = event.target.options[event.target.selectedIndex].text;
+
+            table_header.innerHTML = currentSelected;
+            const response = await fetch('/filter?type=' + currentSelected)
+
+            table_data.innerHTML = await response.text();
+        });
+    });
+</script>
+{% endblock %}
