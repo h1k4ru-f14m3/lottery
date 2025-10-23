@@ -74,7 +74,43 @@ def login():
 
     return render_template(html_file)
 
+
 @app.route("/logout")
 def logout():
     session.pop('logged_in')
     return redirect("/")
+
+
+@app.route("/check", methods=["POST", "GET"])
+def check():
+    if request.method == "POST":
+        idToCheck = request.form.get('checkforID')
+
+        # print(idToCheck)
+        check_result = ticket_man.check_for(idToCheck)
+        if check_result != "-1":
+            if check_result == "1":
+                return "Already Sold!"
+            else:
+                return "Not Sold!"
+
+    return render_template("pages/check.html")
+
+
+@app.route("/add", methods=["POST", "GET"])
+def add():
+    if not session.get('logged_in'):
+        return redirect('/login')
+    
+    if request.method == "POST":
+        user_id = request.form.get('id')
+        user_name = request.form.get('name')
+        user_number = request.form.get('phone_number')
+        user_address = request.form.get('address')
+
+        if ticket_man.check_for(user_id) != '0':
+            return 'Ticket Already Sold!'    
+        ticket_man.add_ticket(user_id, user_name, user_number, user_address)
+        return 'Successfully added!'
+
+    return render_template('pages/add_ticket.html')

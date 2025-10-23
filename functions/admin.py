@@ -1,6 +1,6 @@
 import bcrypt
 
-default_pass = ''
+default_pass = 'Lottery@301_102'
 pass_hash = ''
 
 def initialize_pass():
@@ -13,3 +13,4 @@ def initialize_pass():
 def authenticate(to_check):
     given_pass = to_check.encode('utf-8')
     return bcrypt.checkpw(given_pass, pass_hash)
+    

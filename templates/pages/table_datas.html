@@ -1,6 +1,6 @@
 {% for row in list %}
     <tr>
-        <td>{{ row.id }}</td>
+        <td><a href="/ticket?id={{ row.id }}">ID: {{ row.id }}</a></td>
         <td>{{ row.name }}</td>
         <td>{{ row.phone_number }}</td>
         <td>{{ row.address }}</td>

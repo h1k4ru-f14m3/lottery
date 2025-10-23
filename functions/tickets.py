@@ -13,6 +13,7 @@ class TicketManager:
     def __init__(self, db_path):
         self.db = db_path
 
+
     def is_sold(self, column, param):
         db = sqlite3.connect(self.db)
         db_cur = db.cursor()
@@ -22,6 +23,7 @@ class TicketManager:
 
         return bool(db_data[0][0])
     
+
     def search(self, column, param):
         db = sqlite3.connect(self.db)
         db_cur = db.cursor()
@@ -33,6 +35,7 @@ class TicketManager:
 
         return Ticket(f'{db_data[0][0]:04d}', db_data[0][1], db_data[0][2], db_data[0][3], db_data[0][4])
     
+
     def add_ticket(self, id, name, phone_num, address):
         db = sqlite3.connect(self.db)
         db_cur = db.cursor()
@@ -40,8 +43,9 @@ class TicketManager:
 
         db_cur.execute(db_query, (name, phone_num, address, id))
         db.commit()
-        return 'Ok!'
+        return '1'
     
+
     def all(self, filter='none'):
         all_data = []
 
@@ -52,7 +56,7 @@ class TicketManager:
         if filter != 'none':
             db_query += f" WHERE {filter}"
 
-        print(db_query)
+        # print(db_query)
 
         db_cur.execute(db_query)
         response = db_cur.fetchall()
@@ -61,3 +65,14 @@ class TicketManager:
             all_data.append(Ticket(f'{row[0]:04d}',row[1],row[2],row[3],row[4]))
 
         return all_data
+    
+
+    def check_for(self,inputID):
+        data_list = self.all()
+        input_data = int(inputID)
+
+        for row in data_list:
+            if f'{input_data:04d}' == row.id:
+                return str(row.sold)
+            
+        return '-1'
