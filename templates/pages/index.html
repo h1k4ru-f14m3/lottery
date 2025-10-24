@@ -12,6 +12,8 @@
     <a href="/check">Check</a>
 </nav>
 
+<p id="message" class="hide"></p>
+
 <label for="filter">Filter:</label>
 <select name="filter" id="filter">
     <option>All</option>
@@ -27,6 +29,9 @@
         <th>Phone Number</th>
         <th>Address</th>
         <th>Sold</th>
+        {% if logged_in %}
+        <th>Action</th>
+        {% endif %}
     </thead>
     <tbody id="tabledata">
         {% for row in list %}
@@ -36,6 +41,9 @@
             <td>{{ row.phone_number }}</td>
             <td>{{ row.address }}</td>
             <td>{{ row.sold }}</td>
+            {% if logged_in %}
+            <td><button class="resetBtn" data-id="{{ row.id }}" name="id">Reset</button></td>
+            {% endif %}
         </tr>
         {% endfor %}
     </tbody>
@@ -44,20 +52,49 @@
 <p>You are not allowed here!</p>
 {% endif %}
 
-<script>
+<script type="module">
+    import {send_message, set_table_data} from "{{ url_for('static', filename='functions.js') }}";
+
     document.addEventListener('DOMContentLoaded', () => {
         const filter_dom = document.querySelector('#filter');
+        const message_dom = document.querySelector('#message');
         const table_header = document.querySelector('h1');
         const table_data = document.querySelector('#tabledata');
+        const reset_btn = document.querySelectorAll('.resetBtn');
+        let currentSelected = filter_dom.value;
         
         filter_dom.addEventListener('change', async (event) => {
-            const currentSelected = event.target.value;
+            currentSelected = event.target.value;
             // const currentText = event.target.options[event.target.selectedIndex].text;
 
             table_header.innerHTML = currentSelected;
-            const response = await fetch('/filter?type=' + currentSelected)
+            set_table_data(currentSelected, table_data);
+        });
 
-            table_data.innerHTML = await response.text();
+        reset_btn.forEach(btn => {
+            btn.addEventListener('click', async (event) => {
+                const id_to_reset = btn.dataset.id;
+
+                console.log(id_to_reset);
+                const reset_data = new FormData();
+                reset_data.append('id', id_to_reset);
+
+                const response = await fetch('/reset', {
+                    method: "POST", 
+                    body: reset_data
+                });
+                
+                // console.log(await response.text());
+
+                if (await response.text() === "1") {
+                    send_message(message_dom, 'Successfully reset!');
+                }else {
+                    send_message(message_dom, 'Error Occured!');
+                }
+
+                console.log(currentSelected);
+                set_table_data(currentSelected, table_data);
+            });
         });
     });
 </script>

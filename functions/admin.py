@@ -1,6 +1,6 @@
 import bcrypt
 
-default_pass = 'Lottery@301_102'
+default_pass = ''
 pass_hash = ''
 
 def initialize_pass():

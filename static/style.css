@@ -3,7 +3,16 @@ img {
     height: 15rem;
 }
 
+a {
+    color: black;
+}
+a:hover {
+    color: gray;
+}
+
 nav {
+    padding: 0.5rem 0 1rem 0;
+
     justify-content: center;
     display: flex;
     flex-direction: row;
@@ -41,6 +50,14 @@ input {
 
 .visible {
     visibility: visible;
+}
+
+#message {
+    position: fixed;
+    background-color: rgba(0,0,0, 0.35);
+    padding: 0.75rem;
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
 }
 
 .hide {

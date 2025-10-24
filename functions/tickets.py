@@ -45,6 +45,17 @@ class TicketManager:
         db.commit()
         return '1'
     
+    
+    def reset_ticket(self, id):
+        db = sqlite3.connect(self.db)
+        db_cur = db.cursor()
+        db_query = "UPDATE tickets SET name = NULL, phone_number = NULL, address = NULL, sold = 0 WHERE id = ?"
+
+        db_cur.execute(db_query, (id,))
+        db.commit()
+        return '1'
+
+    
 
     def all(self, filter='none'):
         all_data = []

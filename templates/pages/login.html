@@ -8,12 +8,12 @@
     <h1>Login</h1>
 
     {% if message %}
-        <p>{{ message }}</p>
+        <p id="message">{{ message }}</p>
     {% endif %}
 
     <label for="password">Password:</label>
     <input type="password" placeholder="Password" name="password" required> 
-    <input type="submit" value="Login" id="login-btn">
+    <input type="submit" value="Login" id="login-btn" class="btn">
 </form>
 
 {% endblock %}

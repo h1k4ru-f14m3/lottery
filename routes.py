@@ -54,7 +54,7 @@ def render_table_filter():
         filter_applied = 'none'
 
     print(filter_applied)
-    return render_template("pages/table_datas.html",list=ticket_man.all(filter_applied))
+    return render_template("pages/table_datas.html",list=ticket_man.all(filter_applied),logged_in=session.get('logged_in'))
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -114,3 +114,9 @@ def add():
         return 'Successfully added!'
 
     return render_template('pages/add_ticket.html')
+
+
+@app.route("/reset", methods=["POST"])
+def reset():
+    idToReset = request.form.get('id')
+    return ticket_man.reset_ticket(int(idToReset))
